@@ -47,9 +47,10 @@
         "cat_3": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/a-men-wearing-trending-cloths.png",
             "subtitle": "PURE CASHMERE",
             "title": "Knitwear",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/men"
           }
         }
       },
