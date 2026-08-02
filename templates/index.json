@@ -1,8 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_video_banner": {
       "type": "hero-video-banner",
       "settings": {
+        "image": "shopify://shop_images/fashion-portrait.jpg",
+        "video_url": "",
         "subheading": "THE AUTUMN / WINTER COLLECTION",
         "heading": "Designed for Everyday Confidence.",
         "description": "Refined tailoring, architectural silhouettes, and premium fabrics engineered for the modern wardrobe.",
@@ -66,6 +77,7 @@
         "subheading": "EDITORIAL STYLE / LOOK 04",
         "heading": "The Silhouette of Modern Tailoring.",
         "description": "Engineered to balance drape and structure. Each piece is crafted in limited quantities from Italian wool and heavy cashmere blends.",
+        "product_1": "",
         "pin_1_top": 45,
         "pin_1_left": 55,
         "cta_label": "Shop Complete Look",
