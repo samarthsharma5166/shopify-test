@@ -10,6 +10,17 @@
 <style>
   .drawer {
     visibility: hidden;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  .drawer.active {
+    visibility: visible;
+    pointer-events: auto;
   }
 </style>
 
@@ -64,6 +75,7 @@
           aria-label="{{ 'accessibility.close' | t }}"
         >
           {% render 'icon-close' %}
+        </button>
       </div>
 
       <!-- Luxury Free Shipping Progress Bar ($150 threshold) -->

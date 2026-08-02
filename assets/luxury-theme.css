@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+
 /* ==========================================================================
    LUXURY FASHION SHOPIFY THEME - DESIGN SYSTEM (Alo Yoga / Represent / Apple)
    ========================================================================== */
@@ -94,6 +96,18 @@ body {
   letter-spacing: -0.02em;
   line-height: 1.08;
   color: var(--color-luxury-black);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h0, .h1, .h2, .h3, .h4, .h5, .h6,
+.luxury-navbar__logo,
+.heading-luxury-display,
+.heading-luxury-xl,
+.heading-luxury-lg,
+.heading-luxury-md {
+  font-family: var(--font-heading-luxury) !important;
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
 }
 
 .heading-luxury-display {

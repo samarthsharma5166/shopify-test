@@ -1,0 +1,694 @@
+{% doc %}
+  Award-Winning Luxury Editorial Navbar Section.
+  Features:
+  - 3-Column Architectural Grid (Left Nav, Centered Instrument Serif Wordmark, Right Utility Cluster)
+  - Glassmorphic Backdrop-Filter & Smart Scroll Hide/Elevate Behavior
+  - Desktop Editorial Mega-Menu with Shoppable Spotlight Card
+  - Command-K Search Pill & Animated Wishlist / Cart Badges
+  - Full-Screen Mobile Editorial Drawer
+{% enddoc %}
+
+{%- style -%}
+  :root {
+    --navbar-height: 84px;
+    --navbar-height-scrolled: 68px;
+  }
+
+  .luxury-navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-navbar-wrapper.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .luxury-navbar {
+    position: relative;
+    width: 100%;
+    height: var(--navbar-height);
+    background: rgba(17, 17, 17, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    transition: height 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .luxury-navbar-wrapper.is-scrolled .luxury-navbar {
+    height: var(--navbar-height-scrolled);
+    background: rgba(17, 17, 17, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .luxury-navbar__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Left Column: Navigation */
+  .luxury-navbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media screen and (max-width: 990px) {
+    .luxury-navbar__nav {
+      display: none;
+    }
+  }
+
+  .luxury-navbar__link {
+    font-family: var(--font-body-family, 'Inter', -apple-system, sans-serif);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .luxury-navbar__link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--color-luxury-gold, #C9A46C);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-navbar__link:hover {
+    color: var(--color-luxury-gold, #C9A46C);
+  }
+
+  .luxury-navbar__link:hover::after {
+    width: 100%;
+  }
+
+  /* Center Column: Wordmark */
+  .luxury-navbar__brand {
+    text-align: center;
+    justify-self: center;
+  }
+
+  .luxury-navbar__logo {
+    font-family: var(--font-heading-family, 'Instrument Serif', 'Canela', serif);
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--color-luxury-white, #FFFFFF);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    line-height: 1;
+    display: inline-block;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .luxury-navbar__logo:hover {
+    opacity: 0.85;
+  }
+
+  /* Right Column: Utility Cluster */
+  .luxury-navbar__utils {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+  }
+
+  /* Search Pill */
+  .luxury-navbar__search-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.95);
+    font-family: var(--font-body-family, 'Inter', -apple-system, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .luxury-navbar__search-pill:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--color-luxury-gold, #C9A46C);
+    color: #FFFFFF;
+  }
+
+  .luxury-navbar__search-pill kbd {
+    background: rgba(255, 255, 255, 0.14);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-luxury-gold, #C9A46C);
+  }
+
+  @media screen and (max-width: 749px) {
+    .luxury-navbar__search-pill span {
+      display: none;
+    }
+    .luxury-navbar__search-pill {
+      padding: 6px 10px;
+    }
+  }
+
+  /* Utility Icon Buttons */
+  .luxury-navbar__icon-btn {
+    position: relative;
+    background: none;
+    border: none;
+    padding: 6px;
+    color: var(--color-luxury-white, #FFFFFF);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.25s ease, transform 0.25s ease;
+    text-decoration: none;
+  }
+
+  .luxury-navbar__icon-btn:hover {
+    color: var(--color-luxury-gold, #C9A46C);
+    transform: translateY(-1px);
+  }
+
+  .luxury-navbar__badge {
+    position: absolute;
+    top: -2px;
+    right: -6px;
+    background: var(--color-luxury-gold, #C9A46C);
+    color: #111111;
+    font-size: 0.68rem;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  /* Mobile Hamburger */
+  .luxury-navbar__hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    cursor: pointer;
+    padding: 8px;
+    justify-self: start;
+  }
+
+  @media screen and (max-width: 990px) {
+    .luxury-navbar__hamburger {
+      display: inline-flex;
+    }
+  }
+
+  /* Editorial Mega Menu */
+  .luxury-megamenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(17, 17, 17, 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+    padding: 48px 0;
+  }
+
+  .luxury-navbar__item--has-mega:hover .luxury-megamenu,
+  .luxury-navbar__item--has-mega:focus-within .luxury-megamenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .luxury-megamenu__grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .luxury-megamenu__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .luxury-megamenu__column-title {
+    font-family: var(--font-body-family, 'Inter', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-luxury-gold, #C9A46C);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .luxury-megamenu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .luxury-megamenu__list-link {
+    font-family: var(--font-body-family, 'Inter', sans-serif);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .luxury-megamenu__list-link:hover {
+    color: var(--color-luxury-gold, #C9A46C);
+    transform: translateX(4px);
+  }
+
+  /* Mega Menu Spotlight Card */
+  .luxury-megamenu__spotlight {
+    position: relative;
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    background: #1f1f1f;
+    text-decoration: none;
+  }
+
+  .luxury-megamenu__spotlight-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-megamenu__spotlight:hover .luxury-megamenu__spotlight-img {
+    transform: scale(1.06);
+  }
+
+  .luxury-megamenu__spotlight-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(17,17,17,0.9) 0%, rgba(17,17,17,0.2) 60%, transparent 100%);
+  }
+
+  .luxury-megamenu__spotlight-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Mobile Editorial Drawer */
+  .luxury-mobile-drawer {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.98);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .luxury-mobile-drawer.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .luxury-mobile-drawer__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+  }
+
+  .luxury-mobile-drawer__close {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .luxury-mobile-drawer__links {
+    list-style: none;
+    margin: 0;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .luxury-mobile-drawer__link {
+    font-family: var(--font-heading-family, 'Instrument Serif', serif);
+    font-size: 2.6rem;
+    color: #FFFFFF;
+    text-decoration: none;
+    line-height: 1.15;
+    display: block;
+  }
+{%- endstyle -%}
+
+<luxury-navbar-controller class="luxury-navbar-wrapper">
+  <nav class="luxury-navbar" role="navigation" aria-label="Main navigation">
+    <div class="page-width luxury-navbar__inner">
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="luxury-navbar__hamburger"
+        aria-label="Open navigation drawer"
+        data-mobile-drawer-open
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+
+      <!-- Left: Navigation Menu -->
+      <ul class="luxury-navbar__nav">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li class="{% if link.links != blank or section.settings.enable_mega_menu %}luxury-navbar__item--has-mega{% endif %}">
+            <a href="{{ link.url }}" class="luxury-navbar__link">
+              {{ link.title | escape }}
+            </a>
+
+            <!-- Editorial Mega Menu for Items with Sublinks or Mega Menu enabled -->
+            {%- if link.links != blank -%}
+              <div class="luxury-megamenu">
+                <div class="page-width luxury-megamenu__grid">
+                  <div class="luxury-megamenu__links">
+                    {%- for childlink in link.links -%}
+                      <div>
+                        <p class="luxury-megamenu__column-title">{{ childlink.title | escape }}</p>
+                        {%- if childlink.links != blank -%}
+                          <ul class="luxury-megamenu__list">
+                            {%- for grandchildlink in childlink.links -%}
+                              <li>
+                                <a href="{{ grandchildlink.url }}" class="luxury-megamenu__list-link">
+                                  <span>{{ grandchildlink.title | escape }}</span>
+                                  <span style="font-size: 0.75rem; opacity: 0.6;">&rarr;</span>
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+
+                  <!-- Editorial Spotlight Feature Card -->
+                  {%- if section.settings.mega_image != blank -%}
+                    <a href="{{ section.settings.mega_link | default: link.url }}" class="luxury-megamenu__spotlight">
+                      <img
+                        src="{{ section.settings.mega_image | image_url: width: 600 }}"
+                        alt="{{ section.settings.mega_title | escape }}"
+                        class="luxury-megamenu__spotlight-img"
+                      >
+                      <div class="luxury-megamenu__spotlight-overlay"></div>
+                      <div class="luxury-megamenu__spotlight-content">
+                        <p style="margin:0 0 6px; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--color-luxury-gold); text-transform: uppercase;">
+                          {{ section.settings.mega_subheading | default: 'FW26 ATELIER EDITION' }}
+                        </p>
+                        <h4 style="margin:0; font-family: var(--font-heading-family, 'Instrument Serif', serif); font-size: 1.5rem; color: #FFFFFF; font-weight: 400;">
+                          {{ section.settings.mega_title | default: 'Architectural Tailoring' }}
+                        </h4>
+                      </div>
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <!-- Center: Luxury Wordmark -->
+      <div class="luxury-navbar__brand">
+        <a href="{{ routes.root_url }}" class="luxury-navbar__logo">
+          {{ section.settings.logo_text | default: shop.name | escape }}
+        </a>
+      </div>
+
+      <!-- Right: Utility Cluster -->
+      <div class="luxury-navbar__utils">
+        <!-- Search Pill -->
+        <button
+          type="button"
+          class="luxury-navbar__search-pill"
+          aria-label="Search"
+          onclick="document.querySelector('details-modal')?.open?.() || alert('Use Search bar')"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search Atelier</span>
+          <kbd>&ne;K</kbd>
+        </button>
+
+        <!-- Wishlist Icon with Count Bubble -->
+        <button
+          type="button"
+          class="luxury-navbar__icon-btn"
+          aria-label="Wishlist"
+          data-open-wishlist-drawer
+          onclick="window.LuxuryWishlist && window.LuxuryWishlist.openDrawer()"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="luxury-navbar__badge" data-wishlist-count-bubble>0</span>
+        </button>
+
+        <!-- Account Icon -->
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="luxury-navbar__icon-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        {%- endif -%}
+
+        <!-- Cart Bag Icon with Count Bubble -->
+        <a
+          href="{{ routes.cart_url }}"
+          class="luxury-navbar__icon-btn"
+          id="cart-icon-bubble"
+          aria-label="Shopping Bag"
+          onclick="document.querySelector('cart-drawer')?.open?.();"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="luxury-navbar__badge">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Editorial Drawer -->
+  <div class="luxury-mobile-drawer" data-mobile-drawer>
+    <div>
+      <div class="luxury-mobile-drawer__header">
+        <span class="luxury-navbar__logo">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+        <button type="button" class="luxury-mobile-drawer__close" data-mobile-drawer-close>&times;</button>
+      </div>
+      <ul class="luxury-mobile-drawer__links">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li>
+            <a href="{{ link.url }}" class="luxury-mobile-drawer__link">
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+      <a
+        href="javascript:void(0)"
+        onclick="window.LuxuryWishlist && window.LuxuryWishlist.openDrawer()"
+        style="color: var(--color-luxury-gold); font-family: var(--font-body-family); font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 12px;"
+      >
+        &hearts; Open Atelier Wishlist
+      </a>
+      <p style="margin: 0; font-size: 0.75rem; color: rgba(255,255,255,0.5);">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</luxury-navbar-controller>
+
+<script>
+  class LuxuryNavbarController extends HTMLElement {
+    constructor() {
+      super();
+      this.lastScrollY = window.scrollY;
+      this.ticking = false;
+    }
+
+    connectedCallback() {
+      window.addEventListener('scroll', () => {
+        if (!this.ticking) {
+          window.requestAnimationFrame(() => {
+            this.handleScroll();
+            this.ticking = false;
+          });
+          this.ticking = true;
+        }
+      }, { passive: true });
+
+      // Mobile drawer toggles
+      const openBtn = this.querySelector('[data-mobile-drawer-open]');
+      const closeBtn = this.querySelector('[data-mobile-drawer-close]');
+      const drawer = this.querySelector('[data-mobile-drawer]');
+
+      if (openBtn && drawer) {
+        openBtn.addEventListener('click', () => {
+          drawer.classList.add('is-active');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (closeBtn && drawer) {
+        closeBtn.addEventListener('click', () => {
+          drawer.classList.remove('is-active');
+          document.body.style.overflow = '';
+        });
+      }
+    }
+
+    handleScroll() {
+      const currentScrollY = window.scrollY;
+
+      // Add 'is-scrolled' shadow class when scrolling down past 20px
+      if (currentScrollY > 20) {
+        this.classList.add('is-scrolled');
+      } else {
+        this.classList.remove('is-scrolled');
+      }
+
+      // Smart hide/show on scroll direction
+      if (currentScrollY > 150 && currentScrollY > this.lastScrollY) {
+        this.classList.add('is-hidden');
+      } else {
+        this.classList.remove('is-hidden');
+      }
+
+      this.lastScrollY = currentScrollY;
+    }
+  }
+
+  customElements.define('luxury-navbar-controller', LuxuryNavbarController);
+</script>
+
+{% schema %}
+{
+  "name": "Luxury Navbar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Brand Wordmark",
+      "default": "Atelier"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Editorial Mega Menu Spotlight"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mega_menu",
+      "label": "Enable Editorial Mega Menu",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "mega_image",
+      "label": "Spotlight Image"
+    },
+    {
+      "type": "text",
+      "id": "mega_subheading",
+      "label": "Spotlight Subheading",
+      "default": "FW26 ATELIER EDITION"
+    },
+    {
+      "type": "text",
+      "id": "mega_title",
+      "label": "Spotlight Title",
+      "default": "Architectural Tailoring"
+    },
+    {
+      "type": "url",
+      "id": "mega_link",
+      "label": "Spotlight URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Navbar"
+    }
+  ]
+}
+{% endschema %}
