@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "shopify-liquid-themes": {
+      "source": "shopify/liquid-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/liquid-skills/skills/shopify-liquid-themes/SKILL.md",
+      "computedHash": "ffbd442951b3c06c451d4fa39a7b7cc0dea3618976bdb87508621e7c561eabe7"
+    }
+  }
+}

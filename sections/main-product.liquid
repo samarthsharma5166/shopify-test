@@ -310,8 +310,52 @@
 
             {%- when 'variant_picker' -%}
               {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+              <div style="margin-top: 12px; margin-bottom: 24px;">
+                <button type="button" onclick="window.openSizeGuideModal()" style="background: none; border: none; font-family: var(--font-body-luxury); font-size: 0.82rem; text-decoration: underline; cursor: pointer; color: var(--color-luxury-gray); display: inline-flex; align-items: center; gap: 6px;">
+                  <span>&bull;</span> Size &amp; Bespoke Fit Conversion Chart
+                </button>
+              </div>
+
             {%- when 'buy_buttons' -%}
               {%- render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true -%}
+              <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 16px;">
+                <!-- Wishlist Heart Button -->
+                <button
+                  type="button"
+                  class="btn-luxury-secondary"
+                  data-wishlist-toggle
+                  data-product-handle="{{ product.handle }}"
+                  data-product-title="{{ product.title | escape }}"
+                  data-product-price="{{ product.price | money | escape }}"
+                  data-product-image="{{ product.featured_media | image_url: width: 400 }}"
+                  data-product-url="{{ product.url }}"
+                  style="width: 100%; justify-content: center; display: flex; align-items: center; gap: 8px;"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                  <span>Add to Atelier Wishlist</span>
+                </button>
+
+                <!-- Free Shipping Progress Banner ($150 threshold) -->
+                {%- assign threshold = 15000 -%}
+                {%- assign price = product.price | default: 0 -%}
+                <div style="padding: 16px; background: var(--color-luxury-bg-secondary); border-radius: var(--radius-md); font-size: 0.85rem; color: var(--color-luxury-black);">
+                  {%- if price >= threshold -%}
+                    <p style="margin: 0; font-weight: 600; color: var(--color-luxury-success);">
+                      &check; This piece qualifies for Complimentary Express Courier Shipping.
+                    </p>
+                  {%- else -%}
+                    <p style="margin: 0 0 8px;">
+                      Add <strong>{{ threshold | minus: price | money }}</strong> more to unlock Complimentary Express Shipping.
+                    </p>
+                    <div style="width: 100%; height: 4px; background: #ddd; border-radius: 2px; overflow: hidden;">
+                      {%- assign pct = price | times: 100 | divided_by: threshold -%}
+                      <div style="width: {{ pct }}%; height: 100%; background: var(--color-luxury-gold);"></div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
             {%- when 'rating' -%}
               {%- if product.metafields.reviews.rating.value != blank -%}
                 {% liquid

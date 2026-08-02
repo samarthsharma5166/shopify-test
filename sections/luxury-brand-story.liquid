@@ -1,0 +1,71 @@
+{% doc %}
+  Minimalist brand philosophy section with bold serif typography and full-width atmospheric imagery.
+{% enddoc %}
+
+<section class="luxury-brand-story" style="padding: 120px 0; background: var(--color-luxury-black); color: var(--color-luxury-white); text-align: center; position: relative; overflow: hidden;">
+  <div class="page-width luxury-reveal-on-scroll" style="max-width: 860px; position: relative; z-index: 2;">
+    {%- if section.settings.subheading != blank -%}
+      <p class="text-luxury-subheading" style="color: var(--color-luxury-gold); margin-bottom: 24px;">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <h2 class="heading-luxury-display" style="font-size: 3.4rem; line-height: 1.15; margin-bottom: 32px; color: var(--color-luxury-white);">
+      {{ section.settings.quote | default: 'We design clothes not just to be worn, but to become part of your personal architecture.' }}
+    </h2>
+
+    {%- if section.settings.body != blank -%}
+      <p class="text-luxury-body" style="color: rgba(255, 255, 255, 0.75); font-size: 1.15rem; max-width: 680px; margin: 0 auto 40px; line-height: 1.8;">
+        {{ section.settings.body }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link | default: '/pages/about' }}" class="btn-luxury-gold">
+        {{ section.settings.cta_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Brand Philosophy",
+  "tag": "section",
+  "class": "section-luxury-story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "THE ATELIER PHILOSOPHY"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Editorial Quote",
+      "default": "We design clothes not just to be worn, but to become part of your personal architecture."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Paragraph",
+      "default": "Every seam is considered. Every fabric is sourced from sustainable mills across Italy and Japan. Our goal is timeless luxury that speaks through craftsmanship rather than excess."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "Read Our Story"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Brand Philosophy"
+    }
+  ]
+}
+{% endschema %}

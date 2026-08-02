@@ -64,8 +64,27 @@
           aria-label="{{ 'accessibility.close' | t }}"
         >
           {% render 'icon-close' %}
-        </button>
       </div>
+
+      <!-- Luxury Free Shipping Progress Bar ($150 threshold) -->
+      {%- assign threshold = 15000 -%}
+      {%- assign cart_total = cart.total_price | default: 0 -%}
+      <div class="cart-drawer__free-shipping-bar" style="padding: 12px 24px; background: var(--color-luxury-bg-secondary, #F5F5F5); border-bottom: 1px solid var(--color-luxury-border); font-size: 0.82rem; color: var(--color-luxury-black);">
+        {%- if cart_total >= threshold -%}
+          <p style="margin: 0; font-weight: 600; color: var(--color-luxury-success, #2E7D32);">
+            &check; You have unlocked Complimentary Express Courier Shipping.
+          </p>
+        {%- else -%}
+          <p style="margin: 0 0 6px;">
+            Add <strong>{{ threshold | minus: cart_total | money }}</strong> more to unlock Complimentary Express Shipping.
+          </p>
+          <div style="width: 100%; height: 4px; background: #ddd; border-radius: 2px; overflow: hidden;">
+            {%- assign pct = cart_total | times: 100 | divided_by: threshold -%}
+            <div style="width: {{ pct }}%; height: 100%; background: var(--color-luxury-gold, #C9A46C); transition: width 0.3s ease;"></div>
+          </div>
+        {%- endif -%}
+      </div>
+
       <cart-drawer-items
         {% if cart == empty %}
           class=" is-empty"

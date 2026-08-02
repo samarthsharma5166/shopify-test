@@ -1,0 +1,29 @@
+{% doc %}
+  Renders the Luxury Wishlist slide-out drawer.
+  Controlled by window.LuxuryWishlistDrawer (assets/wishlist-quickview.js).
+{% enddoc %}
+
+<div id="LuxuryWishlistDrawer" class="wishlist-drawer-wrapper" style="position: fixed; inset: 0; z-index: 1000; visibility: hidden; opacity: 0; transition: visibility var(--transition-smooth), opacity var(--transition-smooth);">
+  <div class="wishlist-drawer__overlay" onclick="window.LuxuryWishlistDrawer.close()" style="position: absolute; inset: 0; background: rgba(17, 17, 17, 0.6); backdrop-filter: blur(4px);"></div>
+
+  <aside class="wishlist-drawer__content" style="position: absolute; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px; background: var(--color-luxury-white); display: flex; flex-direction: column; box-shadow: var(--shadow-soft-lg); transform: translateX(100%); transition: transform var(--transition-smooth);">
+    <header class="wishlist-drawer__header" style="display: flex; align-items: center; justify-content: space-between; padding: 24px; border-bottom: 1px solid var(--color-luxury-border);">
+      <h2 class="font-serif-luxury" style="font-size: 1.6rem; margin: 0;">Your Wishlist</h2>
+      <button type="button" aria-label="Close Wishlist" onclick="window.LuxuryWishlistDrawer.close()" style="background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--color-luxury-black);">&times;</button>
+    </header>
+
+    <div id="WishlistDrawerItems" class="wishlist-drawer__items" style="flex-grow: 1; overflow-y: auto; padding: 24px;">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <footer class="wishlist-drawer__footer" style="padding: 24px; border-top: 1px solid var(--color-luxury-border); text-align: center;">
+      <a href="/collections/all" class="btn-luxury-primary" style="width: 100%; text-align: center;">Continue Shopping</a>
+    </footer>
+  </aside>
+</div>
+
+<style>
+  #LuxuryWishlistDrawer.is-open .wishlist-drawer__content {
+    transform: translateX(0);
+  }
+</style>

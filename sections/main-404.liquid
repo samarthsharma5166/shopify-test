@@ -1,23 +1,23 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
-  }
+{% doc %}
+  Luxury Editorial 404 Not Found Page.
+{% enddoc %}
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
-  }
-</style>
-
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
+<div class="template-404 page-width center" style="padding: 120px 24px; min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+  <p class="text-luxury-subheading" style="color: var(--color-luxury-gold); margin-bottom: 16px;">
+    ERROR 404 &mdash; PAGE NOT FOUND
   </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
+  <h1 class="heading-luxury-display" style="font-size: 4.5rem; line-height: 1.1; margin-bottom: 24px; color: var(--color-luxury-black);">
+    This piece is no longer in the Atelier.
   </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
+  <p class="text-luxury-body" style="max-width: 520px; color: var(--color-luxury-gray); margin-bottom: 40px; font-size: 1.15rem;">
+    The page you are looking for may have been archived, moved, or never existed. Discover our latest seasonal releases instead.
+  </p>
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+    <a href="{{ routes.all_products_collection_url }}" class="btn-luxury-primary">
+      Explore Collection
+    </a>
+    <a href="{{ routes.root_url }}" class="btn-luxury-secondary">
+      Return to Homepage
+    </a>
+  </div>
 </div>

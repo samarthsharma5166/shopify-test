@@ -1,0 +1,9 @@
+{% doc %}
+  Renders the container for the Luxury Quick View modal dialog.
+{% enddoc %}
+
+<div id="LuxuryQuickViewModal" style="display: none; position: fixed; inset: 0; z-index: 2500; align-items: center; justify-content: center; background: rgba(17,17,17,0.75); backdrop-filter: blur(10px);">
+  <div class="quick-view-modal__container" style="background: var(--color-luxury-white); border-radius: var(--radius-xl); max-width: 900px; width: 92%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: var(--shadow-soft-lg);">
+    <div id="LuxuryQuickViewContent"></div>
+  </div>
+</div>

@@ -697,6 +697,16 @@
         </details>
       </details-modal>
 
+      {%- if settings.enable_wishlist -%}
+        <button type="button" class="header__icon header__icon--wishlist link focus-inset" aria-label="Wishlist" onclick="window.LuxuryWishlistDrawer.open()" style="background:none; border:none; cursor:pointer; position:relative;">
+          <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:22px; height:22px;">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="cart-count-bubble" data-wishlist-count style="display:none; position:absolute; top:-2px; right:-2px; background:var(--color-luxury-gold); color:#fff; font-size:10px; font-weight:bold; width:16px; height:16px; border-radius:50%; align-items:center; justify-content:center;">0</span>
+          <span class="visually-hidden">Wishlist</span>
+        </button>
+      {%- endif -%}
+
       {%- if shop.customer_accounts_enabled -%}
         <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
           {% render 'icon-account' %}

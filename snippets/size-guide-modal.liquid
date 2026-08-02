@@ -1,0 +1,73 @@
+{% doc %}
+  Renders the Luxury Size Guide modal dialog with conversion chart tables.
+{% enddoc %}
+
+<div id="LuxurySizeGuideModal" style="display: none; position: fixed; inset: 0; z-index: 2000; align-items: center; justify-content: center; background: rgba(17,17,17,0.7); backdrop-filter: blur(8px);">
+  <div style="background: var(--color-luxury-white); border-radius: var(--radius-lg); max-width: 680px; width: 90%; max-height: 85vh; overflow-y: auto; position: relative; padding: 40px; box-shadow: var(--shadow-soft-lg);">
+    <button type="button" aria-label="Close Size Guide" onclick="document.getElementById('LuxurySizeGuideModal').style.display='none'" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 1.8rem; cursor: pointer;">&times;</button>
+    <h2 class="font-serif-luxury" style="font-size: 2rem; margin-bottom: 8px;">Size Conversion Guide</h2>
+    <p class="text-luxury-subheading" style="margin-bottom: 24px;">Clothing Measurements (Inches / cm)</p>
+
+    <div style="overflow-x: auto; margin-bottom: 24px;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--color-luxury-black);">
+            <th style="padding: 12px 8px;">Size</th>
+            <th style="padding: 12px 8px;">Chest / Bust</th>
+            <th style="padding: 12px 8px;">Waist</th>
+            <th style="padding: 12px 8px;">Hips</th>
+            <th style="padding: 12px 8px;">EU Equivalent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-luxury-border);">
+            <td style="padding: 12px 8px; font-weight: 600;">XS</td>
+            <td style="padding: 12px 8px;">32 - 34"</td>
+            <td style="padding: 12px 8px;">24 - 26"</td>
+            <td style="padding: 12px 8px;">34 - 36"</td>
+            <td style="padding: 12px 8px;">44</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-luxury-border);">
+            <td style="padding: 12px 8px; font-weight: 600;">S</td>
+            <td style="padding: 12px 8px;">34 - 36"</td>
+            <td style="padding: 12px 8px;">26 - 28"</td>
+            <td style="padding: 12px 8px;">36 - 38"</td>
+            <td style="padding: 12px 8px;">46</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-luxury-border);">
+            <td style="padding: 12px 8px; font-weight: 600;">M</td>
+            <td style="padding: 12px 8px;">38 - 40"</td>
+            <td style="padding: 12px 8px;">30 - 32"</td>
+            <td style="padding: 12px 8px;">38 - 40"</td>
+            <td style="padding: 12px 8px;">48</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-luxury-border);">
+            <td style="padding: 12px 8px; font-weight: 600;">L</td>
+            <td style="padding: 12px 8px;">42 - 44"</td>
+            <td style="padding: 12px 8px;">34 - 36"</td>
+            <td style="padding: 12px 8px;">42 - 44"</td>
+            <td style="padding: 12px 8px;">50</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-luxury-border);">
+            <td style="padding: 12px 8px; font-weight: 600;">XL</td>
+            <td style="padding: 12px 8px;">46 - 48"</td>
+            <td style="padding: 12px 8px;">38 - 40"</td>
+            <td style="padding: 12px 8px;">46 - 48"</td>
+            <td style="padding: 12px 8px;">52</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-luxury-body" style="font-size: 0.85rem; color: var(--color-luxury-gray-light);">
+      Need bespoke assistance? Contact our Atelier team for personalized sizing recommendations.
+    </p>
+  </div>
+</div>
+
+<script>
+  window.openSizeGuideModal = function() {
+    const modal = document.getElementById('LuxurySizeGuideModal');
+    if (modal) modal.style.display = 'flex';
+  };
+</script>

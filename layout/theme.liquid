@@ -219,6 +219,17 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'luxury-theme.css' | asset_url | stylesheet_tag }}
+
+    <!-- Google Fonts for Luxury Editorial Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP 3 & Lenis Smooth Scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer="defer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer="defer"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js" defer="defer"></script>
 
     {%- unless settings.type_body_font.system? -%}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
@@ -299,5 +310,13 @@
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    <!-- Luxury Theme Global Modals & Drawers -->
+    {% render 'wishlist-drawer' %}
+    {% render 'size-guide-modal' %}
+    {% render 'quick-view-modal' %}
+
+    <script src="{{ 'luxury-animations.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'wishlist-quickview.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

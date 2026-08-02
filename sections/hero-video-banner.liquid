@@ -1,0 +1,128 @@
+{% doc %}
+  Full-viewport luxury hero section with video/image background, Instrument Serif typography, parallax scroll, and GSAP entrance animation.
+{% enddoc %}
+
+<div class="luxury-hero" style="position: relative; width: 100%; min-height: 94vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--color-luxury-black);">
+  <!-- Background Media (Parallax) -->
+  <div class="luxury-hero__media" style="position: absolute; inset: -10%; z-index: 1;" data-luxury-parallax>
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, style: 'width:100%; height:100%; object-fit:cover;' }}
+    {%- elsif section.settings.video_url != blank -%}
+      <video src="{{ section.settings.video_url }}" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+    {%- elsif section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ section.settings.heading | escape }}" style="width:100%; height:100%; object-fit:cover;">
+    {%- else -%}
+      <div style="width:100%; height:100%; background: linear-gradient(135deg, #181818 0%, #2a2a2a 100%);"></div>
+    {%- endif -%}
+  </div>
+
+  <!-- Subtle Gradient Overlay -->
+  <div class="luxury-hero__overlay" style="position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(17,17,17,0.3) 0%, rgba(17,17,17,0.5) 50%, rgba(17,17,17,0.85) 100%); pointer-events: none;"></div>
+
+  <!-- Editorial Content -->
+  <div class="page-width luxury-reveal-on-scroll" style="position: relative; z-index: 3; text-align: center; max-width: 960px; padding: 48px 24px;">
+    {%- if section.settings.subheading != blank -%}
+      <p class="text-luxury-subheading" style="color: var(--color-luxury-gold); margin-bottom: 24px;">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <h1 class="heading-luxury-display" style="color: var(--color-luxury-white); margin-bottom: 32px;">
+      {{ section.settings.heading | default: 'Designed for Everyday Confidence.' }}
+    </h1>
+
+    {%- if section.settings.description != blank -%}
+      <p class="text-luxury-body" style="color: rgba(255,255,255,0.85); font-size: 1.2rem; max-width: 640px; margin: 0 auto 40px;">
+        {{ section.settings.description }}
+      </p>
+    {%- endif -%}
+
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      {%- if section.settings.primary_cta_label != blank -%}
+        <a href="{{ section.settings.primary_cta_link | default: '/collections/all' }}" class="btn-luxury-gold">
+          {{ section.settings.primary_cta_label }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.secondary_cta_label != blank -%}
+        <a href="{{ section.settings.secondary_cta_link | default: '/pages/about' }}" class="btn-luxury-secondary" style="background: rgba(255,255,255,0.15); color: var(--color-luxury-white); border-color: rgba(255,255,255,0.4); backdrop-filter: blur(8px);">
+          {{ section.settings.secondary_cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Scroll Down Indicator -->
+  <a href="#SectionAfterHero" aria-label="Scroll down" style="position: absolute; bottom: 32px; z-index: 3; color: var(--color-luxury-white); opacity: 0.7; transition: opacity 0.3s ease;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Hero Video/Image",
+  "tag": "section",
+  "class": "section-luxury-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Background Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Hero Background Video (Shopify Video)"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "External Video URL (.mp4)"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "THE AUTUMN / WINTER COLLECTION"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Designed for Everyday Confidence."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Refined tailoring, architectural silhouettes, and premium fabrics engineered for the modern wardrobe."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary Button Label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary Button Label",
+      "default": "Discover Atelier"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hero Video/Image"
+    }
+  ]
+}
+{% endschema %}

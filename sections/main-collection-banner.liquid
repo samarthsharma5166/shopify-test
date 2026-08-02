@@ -7,6 +7,22 @@
       padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
     }
   }
+
+  .collection-hero__title {
+    font-family: var(--font-heading-family, 'Instrument Serif', serif);
+    font-size: 3.4rem !important;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--color-luxury-black, #111111);
+    margin-bottom: 12px;
+  }
+
+  .collection-hero__description {
+    font-family: var(--font-body-family, 'Inter', sans-serif);
+    font-size: 1.05rem;
+    color: var(--color-luxury-gray, #666666);
+    max-width: 680px;
+  }
 {%- endstyle -%}
 
 <div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">

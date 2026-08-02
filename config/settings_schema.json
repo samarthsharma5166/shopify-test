@@ -1557,5 +1557,70 @@
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
       }
     ]
+  },
+  {
+    "name": "Luxury Fashion Theme",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Luxury Styling & Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_luxury_gold",
+        "label": "Luxury Gold Accent",
+        "default": "#C9A46C"
+      },
+      {
+        "type": "color",
+        "id": "color_luxury_success",
+        "label": "Success Color",
+        "default": "#2E7D32"
+      },
+      {
+        "type": "color",
+        "id": "color_luxury_error",
+        "label": "Error Color",
+        "default": "#D32F2F"
+      },
+      {
+        "type": "header",
+        "content": "Interactive Features"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_smooth_scroll",
+        "label": "Enable Lenis Smooth Scrolling",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable Wishlist Button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_view",
+        "label": "Enable Quick View Modal",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Free Shipping Progress Bar"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free Shipping Threshold (USD)",
+        "default": 150
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_success_text",
+        "label": "Free Shipping Reached Text",
+        "default": "You have unlocked Complimentary Worldwide Express Shipping!"
+      }
+    ]
   }
 ]
