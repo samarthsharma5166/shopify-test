@@ -38,9 +38,10 @@
         "cat_2": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/no-a-image-of-real-kid-wearing-trading-cloths.png",
             "subtitle": "ESSENTIALS",
             "title": "Tailoring",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/kid"
           }
         },
         "cat_3": {
