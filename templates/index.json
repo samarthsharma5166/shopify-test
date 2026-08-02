@@ -29,9 +29,10 @@
         "cat_1": {
           "type": "category",
           "settings": {
-            "subtitle": "FW26 ATELIER",
-            "title": "Outerwear",
-            "link": "shopify://collections/all"
+            "image": "shopify://shop_images/generate-a-image-of-women-wearing-a-jeans.png",
+            "subtitle": "FW26 Jeans",
+            "title": "Jeans",
+            "link": "shopify://collections/jeans"
           }
         },
         "cat_2": {
